@@ -11,7 +11,6 @@ public class AppInitializer extends AbstractAnnotationConfigDispatcherServletIni
 
     @Override
     protected Class<?>[] getServletConfigClasses() {
-        // Веб-контекст DispatcherServlet (Spring MVC, контроллеры, WebSockets)
         return new Class<?>[]{WebConfig.class, WebSocketConfig.class};
     }
 

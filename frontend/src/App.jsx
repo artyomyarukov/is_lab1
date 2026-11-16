@@ -1,7 +1,7 @@
 import React, {useState, useEffect, useMemo} from 'react';
 import {Client} from '@stomp/stompjs';
 
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8081';
+const API_BASE = window.location.origin + window.location.pathname.replace(/\/$/, "");
 const WS_URL = API_BASE.replace(/^http/, 'ws') + '/ws';
 
 const CLIMATES = ['HUMIDSUBTROPICAL', 'MEDITERRANIAN', 'SUBARCTIC', 'TUNDRA'];

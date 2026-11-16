@@ -19,7 +19,10 @@ import java.util.Properties;
 
 
 @Configuration
-@PropertySource("classpath:/application.properties")
+@PropertySource(value = {
+        "classpath:application.properties",
+        "classpath:/application.properties"
+}, ignoreResourceNotFound = true)
 @EnableTransactionManagement
 public class HibernateConfig {
 
