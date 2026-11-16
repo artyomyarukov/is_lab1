@@ -31,7 +31,7 @@ public class WebConfig implements WebMvcConfigurer {
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(jwtAuthInterceptor)
-                .addPathPatterns("/cities/**", "/humans/**", "/coordinates/**", "/car-codes/**")
+                .addPathPatterns("/cities/**", "/humans/**", "/coordinates/**", "/car-codes/**","/imports/**")
                 .excludePathPatterns("/auth/**", "/ws/**");
     }
 

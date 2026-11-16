@@ -2,6 +2,7 @@ package com.yarukov.dto;
 
 import com.yarukov.model.Climate;
 import com.yarukov.model.Government;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -47,7 +48,9 @@ public class CityDTO {
     private LocalDateTime creationDate;
 
 
+    @Valid
     private CoordinatesDTO coordinates;
+    @Valid
     private HumanDTO governor;
     private List<CarCodeDTO> carCode;
     private Long coordinatesId;
