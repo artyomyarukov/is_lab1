@@ -24,7 +24,7 @@ public class ImportHistoryService {
     private final UserDAO userDAO;
 
     @Transactional(propagation = Propagation.REQUIRED)
-    public void saveSuccess(String username, int addedCount) {
+    public ImportHistoryDTO saveSuccess(String username, int addedCount) {
         User user = userDAO.findByUsername(username)
                 .orElseThrow(() -> new IllegalArgumentException("Пользователь не найден: " + username));
 
@@ -33,7 +33,15 @@ public class ImportHistoryService {
                 .addedCount(addedCount)
                 .user(user)
                 .build();
-        importHistoryDAO.save(history);
+        ImportHistory saved = importHistoryDAO.save(history);
+
+        return ImportHistoryDTO.builder()
+                .id(saved.getId())
+                .status(saved.getImportStatus())
+                .username(user.getUsername())
+                .addedCount(saved.getAddedCount())
+                .createdAt(saved.getCreatedAt())
+                .build();
     }
 
     @Transactional(propagation = Propagation.REQUIRES_NEW)
@@ -47,7 +55,7 @@ public class ImportHistoryService {
 
         ImportHistory history = ImportHistory.builder()
                 .importStatus(ImportStatus.FAILED)
-                .addedCount(null)
+                .addedCount(0)
                 .errorMessage(truncatedError)
                 .user(user)
                 .build();

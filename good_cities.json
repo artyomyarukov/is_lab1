@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Казань",
+    "area": 425.3,
+    "population": 1314685,
+    "establishmentDate": "1005-08-30T10:00:00Z",
+    "capital": false,
+    "metersAboveSeaLevel": 116.0,
+    "climate": "HUMIDSUBTROPICAL",
+    "government": "OLIGARCHY",
+    "coordinates": {
+      "x": 49.1,
+      "y": 55
+    },
+    "governor": {
+      "name": "Ильсур",
+      "surname": "Метшин",
+      "age": 55
+    },
+    "carCodeIds": [16, 116]
+  },
+  {
+    "name": "Нижний Новгород",
+    "area": 410.6,
+    "population": 1213477,
+    "establishmentDate": "1221-01-01T10:00:00Z",
+    "capital": false,
+    "metersAboveSeaLevel": 160.0,
+    "climate": "SUBARCTIC",
+    "government": "IDEOCRACY",
+    "coordinates": {
+      "x": 44.0,
+      "y": 56
+    },
+    "governor": {
+      "name": "Юрий",
+      "surname": "Шалабаев",
+      "age": 44
+    },
+    "carCodeIds": [52, 152]
+  },
+  {
+    "name": "Самара",
+    "area": 465.3,
+    "population": 1214685,
+    "establishmentDate": "1405-08-30T10:00:00Z",
+    "capital": false,
+    "metersAboveSeaLevel": 119.0,
+    "climate": "HUMIDSUBTROPICAL",
+    "government": "OLIGARCHY",
+    "coordinates": {
+      "x": 59.1,
+      "y": 67
+    },
+    "governor": {
+      "name": "Роман",
+      "surname": "Ромашов",
+      "age": 55
+    },
+    "carCodeIds": [63, 763]
+  }
+]

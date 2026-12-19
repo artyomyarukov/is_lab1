@@ -1,0 +1,102 @@
+[
+  {
+    "name": "Казань",
+    "area": 425.3,
+    "population": 1318604,
+    "establishmentDate": "1005-08-30T10:00:00Z",
+    "capital": false,
+    "metersAboveSeaLevel": 60.0,
+    "climate": "HUMIDSUBTROPICAL",
+    "government": "OLIGARCHY",
+    "coordinates": {
+      "x": 49.1,
+      "y": 55
+    },
+    "governor": {
+      "name": "Ильсур",
+      "surname": "Метшин",
+      "age": 55
+    },
+    "carCodeIds": [16, 116]
+  },
+  {
+    "name": "Владивосток",
+    "area": 331.2,
+    "population": 594201,
+    "establishmentDate": "1860-07-02T10:00:00Z",
+    "capital": false,
+    "metersAboveSeaLevel": 120.0,
+    "climate": "SUBARCTIC",
+    "government": "THALASSOCRACY",
+    "coordinates": {
+      "x": 131.9,
+      "y": 43
+    },
+    "governor": {
+      "name": "Константин",
+      "surname": "Шестаков",
+      "age": 42
+    },
+    "carCodeIds": [25, 125]
+  },
+  {
+    "name": "Санкт-Петербург",
+    "area": -1439.0,
+    "population": 5597763,
+    "establishmentDate": "1703-05-27T10:00:00Z",
+    "capital": false,
+    "metersAboveSeaLevel": 3.0,
+    "climate": "SUBARCTIC",
+    "government": "IDEOCRACY",
+    "coordinates": {
+      "x": 30.3,
+      "y": 59
+    },
+    "governor": {
+      "name": "Александр",
+      "surname": "Беглов",
+      "age": 68
+    },
+    "carCodeIds": [78, 98, 178]
+  },
+  {
+    "name": "Тверь",
+    "area": 152.2,
+    "population": 412806,
+    "establishmentDate": "1135-01-01T10:00:00Z",
+    "capital": false,
+    "metersAboveSeaLevel": 135.0,
+    "climate": "HUMIDSUBTROPICAL",
+    "government": "STRATOCRACY",
+    "coordinates": {
+      "x": 35.9,
+      "y": 56
+    },
+    "governor": {
+      "name": "Алексей",
+      "surname": "Огоньков",
+      "age": 61
+    },
+    "carCodeIds": [69]
+  },
+  {
+    "name": "Пермь",
+    "area": 799.6,
+    "population": 1026908,
+    "establishmentDate": "1723-05-15T10:00:00Z",
+    "capital": false,
+    "metersAboveSeaLevel": 171.0,
+    "climate": "SUBARCTIC",
+    "government": "OLIGARCHY",
+    "coordinates": {
+      "x": 56.2,
+      "y": 58
+    },
+    "governor": {
+      "name": "Эдуард",
+      "surname": "Соснин",
+      "age": 42
+    },
+    "carCodeIds": [59, 159]
+  }
+]
