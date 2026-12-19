@@ -1,0 +1,40 @@
+[
+  {
+    "name": "Воронеж",
+    "area": 596.5,
+    "population": 1046425,
+    "capital": false,
+    "metersAboveSeaLevel": 154.0,
+    "climate": "MEDITERRANIAN",
+    "government": "STRATOCRACY",
+    "coordinates": {
+      "x": 39.2,
+      "y": 51
+    },
+    "governor": {
+      "name": "Сергей",
+      "surname": "Петрин",
+      "age": 48
+    },
+    "carCodeIds": [36, 136]
+  },
+  {
+    "name": "Тверь",
+    "area": -50.0,
+    "population": 412806,
+    "capital": false,
+    "metersAboveSeaLevel": 135.0,
+    "climate": "TUNDRA",
+    "government": "OLIGARCHY",
+    "coordinates": {
+      "x": 500.0,
+      "y": 56
+    },
+    "governor": {
+      "name": "Алексей",
+      "surname": "Огоньков",
+      "age": 60
+    },
+    "carCodeIds": [69]
+  }
+]

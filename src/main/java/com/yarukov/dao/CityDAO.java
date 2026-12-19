@@ -51,4 +51,26 @@ public class CityDAO {
                 .setMaxResults(limit)
                 .getResultList();
     }
+
+    public boolean existsByName(String name) {
+        Long count = em.createQuery(
+                        "SELECT COUNT(c) FROM City c WHERE LOWER(c.name) = LOWER(:name)", Long.class)
+                .setParameter("name", name)
+                .getSingleResult();
+        return count > 0;
+    }
+
+    public boolean existsByNameAndIdNot(String name, Long id) {
+        Long count = em.createQuery(
+                        "SELECT COUNT(c) FROM City c WHERE LOWER(c.name) = LOWER(:name) AND c.id <> :id", Long.class)
+                .setParameter("name", name)
+                .setParameter("id", id)
+                .getSingleResult();
+        return count > 0;
+    }
+
+
+
+
+
 }

@@ -1,5 +1,6 @@
 package com.yarukov.service;
 
+import com.yarukov.model.Role;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
@@ -25,22 +26,22 @@ public class JwtService {
         this.key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
     }
 
-    public String generateToken(String username) {
+    public String generateToken(String username, Role role) {
         Date now = new Date();
         return Jwts.builder()
                 .subject(username)
+                .claim("role", role.name())
                 .issuedAt(now)
                 .expiration(new Date(now.getTime() + expirationMs))
                 .signWith(key)
                 .compact();
     }
 
-    public String validateAndGetUsername(String token) {
-        Claims claims = Jwts.parser()
+    public Claims validateAndGetClaims(String token) {
+        return Jwts.parser()
                 .verifyWith(key)
                 .build()
                 .parseSignedClaims(token)
                 .getPayload();
-        return claims.getSubject();
     }
 }

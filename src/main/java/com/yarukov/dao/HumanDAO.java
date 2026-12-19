@@ -16,7 +16,6 @@ public class HumanDAO {
     private EntityManager em;
 
     public Human save(Human human) {
-
         em.persist(human);
         return human;
     }

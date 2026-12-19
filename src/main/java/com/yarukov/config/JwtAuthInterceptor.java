@@ -1,6 +1,7 @@
 package com.yarukov.config;
 
 import com.yarukov.service.JwtService;
+import io.jsonwebtoken.Claims;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
@@ -23,8 +24,9 @@ public class JwtAuthInterceptor implements HandlerInterceptor {
         if (authHeader != null && authHeader.startsWith("Bearer ")) {
             String token = authHeader.substring(7);
             try {
-                String username = jwtService.validateAndGetUsername(token);
-                request.setAttribute("username", username);
+                Claims claims = jwtService.validateAndGetClaims(token);
+                request.setAttribute("username", claims.getSubject());
+                request.setAttribute("role", claims.get("role", String.class));
                 return true;
             } catch (Exception ignored) {
             }

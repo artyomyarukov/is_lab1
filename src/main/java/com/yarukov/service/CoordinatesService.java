@@ -7,6 +7,7 @@ import com.yarukov.mapper.CoordinatesMapper;
 import com.yarukov.model.Coordinates;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
@@ -32,7 +33,7 @@ public class CoordinatesService {
         return coordinatesMapper.toDTO(coords);
     }
 
-    @Transactional
+    @Transactional(isolation = Isolation.SERIALIZABLE)
     @NotifyClients
     public CoordinatesDTO create(CoordinatesDTO dto) {
         if (coordinatesDAO.existsByXAndY(dto.getX(), dto.getY())) {
@@ -42,7 +43,7 @@ public class CoordinatesService {
         return coordinatesMapper.toDTO(coordinatesDAO.save(coords));
     }
 
-    @Transactional
+    @Transactional(isolation = Isolation.SERIALIZABLE)
     @NotifyClients
     public CoordinatesDTO update(Long id, CoordinatesDTO dto) {
         Coordinates existing = coordinatesDAO.findById(id)
@@ -58,7 +59,7 @@ public class CoordinatesService {
         return coordinatesMapper.toDTO(coordinatesDAO.update(existing));
     }
 
-    @Transactional
+    @Transactional(isolation = Isolation.SERIALIZABLE)
     @NotifyClients
     public void delete(Long id) {
         Coordinates existing = coordinatesDAO.findById(id)

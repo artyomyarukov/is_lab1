@@ -41,9 +41,36 @@ public class GlobalExceptionHandler {
                 .body(Map.of("message", ex.getMessage()));
     }
 
+    @ExceptionHandler({
+            org.springframework.dao.CannotAcquireLockException.class,
+            org.hibernate.exception.LockAcquisitionException.class
+    })
+    public ResponseEntity<Map<String, String>> handleLockConflict(Exception ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(Map.of("message", "Конфликт параллельного изменения данных (повторите попытку)"));
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, String>> handleGeneralException(Exception ex) {
+        Throwable cause = ex;
+        while (cause != null) {
+            String msg = cause.getMessage();
+            if (msg != null && (
+                    msg.contains("40001") ||
+                            msg.toLowerCase().contains("could not serialize") ||
+                            msg.toLowerCase().contains("не удалось сериализовать")
+            )) {
+                return ResponseEntity.status(HttpStatus.CONFLICT)
+                        .body(Map.of("message", "Конфликт параллельного изменения данных (повторите попытку)"));
+            }
+            cause = cause.getCause();
+        }
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(Map.of("message", "Ошибка сервера: " + ex.getMessage()));
     }
+
+
+
+
+
 }
